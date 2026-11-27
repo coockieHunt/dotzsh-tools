@@ -1,5 +1,0 @@
-typeset -g C_ACCENT="#ffb3b3"
-typeset -g C_DIR="#e5c18d"
-typeset -g C_GIT="#e6bdbc"
-typeset -g C_ERR="#ffb4ab"
-typeset -g C_MUTED="#a08c8c"
