@@ -1,45 +1,23 @@
 # dotzsh-tools
 
-A small zsh toolbox for your terminal: archive extraction with a progress bar, directory cleanup, everyday helpers, and a shared color palette.
+A small zsh toolbox for your terminal: archive extraction and compression with a progress bar, directory cleanup, everyday helpers, and a shared color palette.
 
 ## Contents
 
 | File            | Purpose                                                              |
 | --------------- | -------------------------------------------------------------------- |
 | `unwrap.zsh`    | Archive extraction with progress bar, transfer rate and ETA          |
+| `wrap.zsh`      | Archive compression with progress bar, transfer rate and ETA         |
 | `clean.zsh`     | Empties temporary folders (screenshots, downloads) with confirmation |
 | `functions.zsh` | Small helpers: `mkcd`, `bak`                                         |
-| `colors.zsh`    | Color palette (accent, directory, git, error, muted)                 |
 
 Then add this to your `~/.zshrc`:
 
 ```zsh
-source ~/.config/zsh/dotzsh-tools/colors.zsh
 source ~/.config/zsh/dotzsh-tools/functions.zsh
 source ~/.config/zsh/dotzsh-tools/unwrap.zsh
+source ~/.config/zsh/dotzsh-tools/wrap.zsh
 source ~/.config/zsh/dotzsh-tools/clean.zsh
-```
-
-Reload your shell:
-
-```zsh
-source ~/.zshrc
-```
-
-## Usage
-
-### `unwrap`: extract an archive
-
-Automatically detects the format from its MIME type and shows a progress bar (percentage, size, transfer rate, elapsed time, ETA).
-
-```zsh
-unwrap <archive> [destination]
-```
-
-```zsh
-unwrap backup.tar.gz
-unwrap photos.zip ~/Pictures/photos
-unwrap logs.xz /tmp/logs
 ```
 
 **Supported formats:** `gzip`, `bzip2`, `xz`, `lzma`, `zstd`, `lz4`, `tar`, `zip`, `7z`, `rar` (including `.tar.*`, `.tgz`, `.tbz2`, `.txz` variants, etc.).
