@@ -1,23 +1,44 @@
 # dotzsh-tools
 
-A small zsh toolbox for your terminal: archive extraction and compression with a progress bar, directory cleanup, everyday helpers, and a shared color palette.
+A small zsh configuration and toolbox for Linux: shell options, key bindings, completions, plugins, prompt setup, archive helpers, directory cleanup, and everyday utilities.
 
 ## Contents
 
-| File            | Purpose                                                              |
-| --------------- | -------------------------------------------------------------------- |
-| `unwrap.zsh`    | Archive extraction with progress bar, transfer rate and ETA          |
-| `wrap.zsh`      | Archive compression with progress bar, transfer rate and ETA         |
-| `clean.zsh`     | Empties temporary folders (screenshots, downloads) with confirmation |
-| `functions.zsh` | Small helpers: `mkcd`, `bak`                                         |
+| Path | Purpose |
+| ---- | ------- |
+| `export.zsh` | Environment variables and application paths |
+| `options.zsh` | Zsh history, directory, and shell options |
+| `keybinds.zsh` | Terminal key bindings |
+| `completion.zsh` | Completion initialization and matching |
+| `plugins.zsh` | Fzf, autosuggestions, history search, and GHCup |
+| `prompt.zsh` | Zoxide and Starship prompt initialization |
+| `alias.zsh` | Shell aliases |
+| `func.zsh` | Loads the functions below |
+| `func/unwrap.zsh` | Archive extraction with progress, transfer rate, and ETA |
+| `func/wrap.zsh` | Archive compression with progress, transfer rate, and ETA |
+| `func/clean.zsh` | Empties temporary folders with confirmation |
+| `func/functions.zsh` | Small helpers: `mkcd`, `bak` |
+| `func/baner.zsh` | ASCII banner and key/value banner output |
+| `func/colors.zsh` | Shared color palette |
 
-Then add this to your `~/.zshrc`:
+## Installation
+
+Clone this repository into `~/.config/zsh`, then source the configuration files from `~/.zshrc`:
 
 ```zsh
-source ~/.config/zsh/dotzsh-tools/functions.zsh
-source ~/.config/zsh/dotzsh-tools/unwrap.zsh
-source ~/.config/zsh/dotzsh-tools/wrap.zsh
-source ~/.config/zsh/dotzsh-tools/clean.zsh
+for config in \
+    options.zsh \
+    export.zsh \
+    keybinds.zsh \
+    completion.zsh \
+    plugins.zsh \
+    prompt.zsh \
+    alias.zsh \
+    func.zsh
+do
+    [[ -f "$HOME/.config/zsh/$config" ]] && source "$HOME/.config/zsh/$config"
+done
+unset config
 ```
 
 **Supported formats:** `gzip`, `bzip2`, `xz`, `lzma`, `zstd`, `lz4`, `tar`, `zip`, `7z`, `rar` (including `.tar.*`, `.tgz`, `.tbz2`, `.txz` variants, etc.).
@@ -41,7 +62,7 @@ When finished, a summary shows the number of files deleted and the space reclaim
 
 **Safety:** `clean` refuses to empty `/` and `$HOME`.
 
-**Configuration:** edit the `CLEAN_DIRS` array at the top of `clean.zsh`:
+**Configuration:** edit the `CLEAN_DIRS` array at the top of `func/clean.zsh`:
 
 ```zsh
 typeset -ga CLEAN_DIRS=(
@@ -67,7 +88,7 @@ bak file1 dir2           # multiple targets at once
 
 ## Customization
 
-Progress bar colors are set through the `UNWRAP_COLOR` and `CLEAN_COLOR` arrays (ANSI codes). The hex palette in `colors.zsh` can be used for your prompt or other scripts.
+Progress bar colors are set through the `UNWRAP_COLOR` and `CLEAN_COLOR` arrays (ANSI codes). The hex palette in `func/colors.zsh` can be used for your prompt or other scripts.
 
 ## Requirements
 

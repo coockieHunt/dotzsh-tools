@@ -15,7 +15,7 @@ CLEAN_COLOR=(
 
 typeset -ga CLEAN_DIRS=(
     "$HOME/Pictures/Screenshots"
-    "/home/jonathan/Téléchargements"
+    "/home/jonathan/Downloads"
 )
 
 LARGE_FILE_BYTES=1073741824
