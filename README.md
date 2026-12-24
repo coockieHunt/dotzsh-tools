@@ -19,6 +19,7 @@ A small zsh configuration and toolbox for Linux: shell options, key bindings, co
 | `func/clean.zsh` | Empties temporary folders with confirmation |
 | `func/functions.zsh` | Small helpers: `mkcd`, `bak` |
 | `func/baner.zsh` | ASCII banner and key/value banner output |
+| `func/shot.zsh` | Playwright screenshots at multiple viewport sizes |
 | `func/colors.zsh` | Shared color palette |
 
 ## Installation
@@ -85,6 +86,27 @@ Copies a file or directory to `.bak` (with a timestamp if a `.bak` already exist
 bak config.toml          # -> config.toml.bak
 bak file1 dir2           # multiple targets at once
 ```
+
+### `shot`: capture a website
+
+Requires Node.js and npm. On first use, `shot` installs Playwright under
+`${XDG_DATA_HOME:-$HOME/.local/share}/shot` and downloads Chromium and Firefox
+to Playwright's browser cache. By default, it captures the full page in both
+browsers at 375x667, 768x1024 and 1920x1080, waits five seconds per capture,
+saves to `/tmp/playwright/<url>` and enters that directory after success.
+
+```zsh
+shot -f -s -t 3 example.com             # scroll first and save to Pictures
+shot -b chromium -v 1280x720 example.com # one browser and viewport
+shot -o ~/Pictures/captures example.com   # choose the output directory
+shot -h                                  # all options
+```
+
+`-s` saves to `/mnt/users/$USER/Pictures/playwright/<url>` and cannot be
+combined with `-o`. Options must precede the URL. During each capture, finite
+CSS and Web Animations are advanced to their end; infinite animations are
+reset to their initial state. JavaScript-driven animations may still require
+a longer `-t` delay.
 
 ## Customization
 

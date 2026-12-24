@@ -3,6 +3,7 @@ source ~/.config/zsh/func/wrap.zsh
 source ~/.config/zsh/func/functions.zsh
 source ~/.config/zsh/func/clean.zsh
 source ~/.config/zsh/func/baner.zsh
+source ~/.config/zsh/func/shot.zsh
 
 function y() {
     local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
