@@ -45,18 +45,31 @@ unset config
 
 ### Optional repository update check
 
-To check for updates when an interactive terminal starts, add this line to
-`~/.zshrc`:
+The update check is disabled by default. To enable it, add this line to
+`~/.zshrc`, after loading the other configuration files:
 
 ```zsh
 source "$HOME/.config/zsh/update-check.zsh"
 ```
 
-The check is quiet when the repository is up to date. If an update is available,
-it asks before applying a fast-forward-only update to the current branch.
+Open a new terminal to start checking automatically. To check immediately in
+the current interactive terminal, run the same `source` command.
+
+The check is quiet when the repository is up to date. When an update is
+available, it displays:
+
+```text
+dotzsh: an update is available. Install it? [y/N]
+```
+
+Enter `y` (or `o`) to install it, or press Enter to skip it. The update applies
+only if the current branch can be fast-forwarded; restart the shell afterward
+to load the changes.
+
 The branch must have an upstream configured. Fetch failures and branches that
 have diverged are reported without changing the branch; the check times out
-after five seconds. Restart the shell after an update to load its changes.
+after five seconds. Git also refuses an update that would overwrite local
+changes. To disable the check, remove the `source` line from `~/.zshrc`.
 
 **Supported formats:** `gzip`, `bzip2`, `xz`, `lzma`, `zstd`, `lz4`, `tar`, `zip`, `7z`, `rar` (including `.tar.*`, `.tgz`, `.tbz2`, `.txz` variants, etc.).
 
