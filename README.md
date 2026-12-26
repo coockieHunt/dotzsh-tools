@@ -9,6 +9,7 @@ A small zsh configuration and toolbox for Linux: shell options, key bindings, co
 | `export.zsh` | Environment variables and application paths |
 | `options.zsh` | Zsh history, directory, and shell options |
 | `keybinds.zsh` | Terminal key bindings |
+| `update-check.zsh` | Optional repository update check |
 | `completion.zsh` | Completion initialization and matching |
 | `plugins.zsh` | Fzf, autosuggestions, history search, and GHCup |
 | `prompt.zsh` | Zoxide and Starship prompt initialization |
@@ -41,6 +42,21 @@ do
 done
 unset config
 ```
+
+### Optional repository update check
+
+To check for updates when an interactive terminal starts, add this line to
+`~/.zshrc`:
+
+```zsh
+source "$HOME/.config/zsh/update-check.zsh"
+```
+
+The check is quiet when the repository is up to date. If an update is available,
+it asks before applying a fast-forward-only update to the current branch.
+The branch must have an upstream configured. Fetch failures and branches that
+have diverged are reported without changing the branch; the check times out
+after five seconds. Restart the shell after an update to load its changes.
 
 **Supported formats:** `gzip`, `bzip2`, `xz`, `lzma`, `zstd`, `lz4`, `tar`, `zip`, `7z`, `rar` (including `.tar.*`, `.tgz`, `.tbz2`, `.txz` variants, etc.).
 
