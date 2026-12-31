@@ -22,6 +22,8 @@ A small zsh configuration and toolbox for Linux: shell options, key bindings, co
 | `func/baner.zsh` | ASCII banner and key/value banner output |
 | `func/shot.zsh` | Playwright screenshots at multiple viewport sizes |
 | `func/colors.zsh` | Shared color palette |
+| `func/appimage.zsh` | Run an AppImage or create a menu shortcut |
+| `func/kitty-night.zsh` | Kitty night mode toggle (Ctrl+B) |
 
 ## Installation
 
@@ -136,6 +138,36 @@ combined with `-o`. Options must precede the URL. During each capture, finite
 CSS and Web Animations are advanced to their end; infinite animations are
 reset to their initial state. JavaScript-driven animations may still require
 a longer `-t` delay.
+
+## `appimage`: run or register an AppImage
+
+Add to `~/.zshrc`:
+
+    source "$HOME/.config/zsh/func/appimage.zsh"
+
+Usage:
+
+    appimage App.AppImage      # interactive menu
+    appimage -r App.AppImage   # launch once
+    appimage -s App.AppImage   # create an application menu shortcut
+
+The file stays in place. Execute permission is added if needed.
+
+## Kitty night mode
+
+Press Ctrl+B at the prompt to toggle between your Kitty theme and a black, opaque, low-contrast theme.
+
+Add to `~/.zshrc`:
+
+    source "$HOME/.config/zsh/func/kitty-night.zsh"
+
+Add to `~/.config/kitty/kitty.conf`, then restart Kitty:
+
+    allow_remote_control yes
+    dynamic_background_opacity yes
+
+Day mode restores `~/.config/kitty/colors.conf` with 0.9 opacity.
+Note: remote control lets programs running in Kitty control it.
 
 ## Customization
 
